@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trastornos Alimenticios - Sitio Informativo</title>
+    <style>
+     body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+        background-attachment: fixed;
+    }
+    #welcome {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+        background-size: 400% 400%;
+        animation: gradientShift 3s ease infinite;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2em;
+        color: white;
+        z-index: 1000;
+    }
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    #header {
+        width: 100%;
+        height: 250px;
+        background: linear-gradient(90deg, #ffecd2, #fcb69f);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: slideDown 1s ease-out;
+    }
+    @keyframes slideDown {
+        from { transform: translateY(-100%); }
+        to { transform: translateY(0); }
+    }
+    #header img {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 10px;
+    }
+    #main-content {
+        display: none;
+        flex: 1;
+        display: flex;
+        animation: fadeIn 1s ease-in;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    #sidebar {
+        width: 250px;
+        background: linear-gradient(180deg, #a8e6cf, #dcedc8);
+        padding: 20px;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        transition: background-color 0.3s ease;
+    }
+    #sidebar:hover {
+        background: linear-gradient(180deg, #b8f2d8, #e8f5c8);
+    }
+    #sidebar table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    #sidebar td {
+        padding: 15px;
+        border-bottom: 1px solid #ddd;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        background-color: rgba(255, 255, 255, 0.7);
+        border-radius: 5px;
+        margin-bottom: 5px;
+    }
+    #sidebar td:hover {
+        background-color: #ffeaa7;
+        transform: scale(1.05);
+    }
+    #content {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        background-color: rgba(255, 255, 255, 0.9);
+    }
+    .section {
+        animation: slideIn 0.5s ease-in;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .section img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+    #inicio { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+    #causas { background: linear-gradient(135deg, #f093fb, #f5576c); color: white; }
+    #consecuencias { background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; }
+    #prevencion { background: linear-gradient(135deg, #43e97b, #38f9d7); color: white; }
+    #enfermedades { background: linear-gradient(135deg, #fa709a, #fee140); color: white; }
+    #adolescentes { background: linear-gradient(135deg, #a8edea, #fed6e3); color: black; }
+    #glosario { background: linear-gradient(135deg, #d299c2, #fef9d7); color: black; }
+    #minijuegos { background: linear-gradient(135deg, #ffecd2, #fcb69f); color: black; }
+    h1, h2 {
+        color: inherit;
+        animation: colorChange 2s infinite alternate;
+    }
+    @keyframes colorChange {
+        from { color: inherit; }
+        to { color: #ff6b6b; }
+    }
+    p, ul, li {
+        line-height: 1.6;
+        color: inherit;
+    }
+     .imagenes {
+        width: 30%;
+        height: 20%;
+        border-radius: 20px;
+        padding-left: 30%;
+    }
+    </style>
+</head>
+<body>
+    <div id="welcome">
+        <div id="welcome-message"></div>
+    </div>
+    <div id="header">
+        <img src="banner.gif" alt="Banner" />
+    </div>
+    <div id="main-content">
+        <div id="sidebar">
+            <table>
+                <tr><td onclick="showSection('inicio')">Inicio</td></tr>
+                <tr><td onclick="showSection('causas')">Causas</td></tr>
+                <tr><td onclick="showSection('consecuencias')">Consecuencias</td></tr>
+                <tr><td onclick="showSection('prevencion')">Importancia de Prevención y Apoyo</td></tr>
+                <tr><td onclick="showSection('enfermedades')">Enfermedades Comunes</td></tr>
+                <tr><td onclick="showSection('adolescentes')">Trastornos Alimenticios en Adolescentes</td></tr>
+                <tr><td onclick="showSection('glosario')">Glosario</td></tr>
+                <tr><td onclick="showSection('minijuegos')">Minijuegos</td></tr>
+            </table>
+        </div>
+        <div id="content">
+            <div id="inicio" class="section">
+                <h1>Inicio</h1>
+                <center><iframe width="560" height="315" src="https://www.youtube.com/embed/4H56RS8Kr4E?si=w-CL7VWbrQepX1Um" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></center>
+                <p>Los trastornos alimenticios son condiciones médicas graves que involucran alteraciones en los hábitos alimentarios y comportamientos relacionados con la comida. Pueden afectar la salud física y mental de una persona. Algunos ejemplos comunes incluyen la anorexia nerviosa, la bulimia nerviosa y el trastorno por atracón. Es importante buscar ayuda profesional si se sospecha de un trastorno alimenticio.</p>
+                <p>Estos trastornos no se tratan solo de comida; involucran complejos factores psicológicos, sociales y biológicos. Según la Organización Mundial de la Salud (OMS), afectan a millones de personas en todo el mundo, con mayor prevalencia en mujeres jóvenes. La recuperación es posible con el tratamiento adecuado, que incluye terapia, apoyo nutricional y, en algunos casos, medicación.</p>
+                <p>En este sitio, exploraremos diversos aspectos de los trastornos alimenticios para promover la concienciación y el apoyo. Recuerda que la información aquí es educativa y no sustituye el consejo médico profesional.</p>
+            </div>
+            <div id="causas" class="section" style="display: none;">
+                <h1>Causas</h1>
+                <div class="imagenes">
+                <img src="imagen1.png">
+                </div>
+                <p>Las causas de los trastornos alimenticios son multifactoriales y pueden incluir factores biológicos, psicológicos y ambientales. Entre ellos se encuentran:</p>
+                <ul>
+                    <li><strong>Factores genéticos y biológicos:</strong> Predisposiciones hereditarias que pueden hacer a algunas personas más vulnerables. Estudios muestran que hay un componente genético en trastornos como la anorexia.</li>
+                    <li><strong>Presiones sociales y culturales:</strong> Ideales de belleza irreales promovidos por medios de comunicación, redes sociales y cultura popular, que enfatizan la delgadez extrema.</li>
+                    <li><strong>Problemas emocionales:</strong> Baja autoestima, depresión, ansiedad, trastornos de personalidad o experiencias traumáticas como abuso o bullying.</li>
+                    <li><strong>Factores ambientales:</strong> Eventos estresantes, cambios en la vida (como mudanzas o pérdidas), o influencias familiares y de pares que refuerzan comportamientos no saludables.</li>
+                </ul>
+                <p>Es raro que una sola causa sea responsable; usualmente es una combinación. La investigación continúa para entender mejor estos factores y desarrollar tratamientos más efectivos.</p>
+            </div>
+            <div id="consecuencias" class="section" style="display: none;">
+                <h1>Consecuencias</h1>
+                                <div class="imagenes">
+                <img src="imagen2.png">
+                </div>
+                <p>Los trastornos alimenticios pueden tener graves consecuencias para la salud física y mental. Algunas incluyen:</p>
+                <ul>
+                    <li><strong>Problemas cardíacos:</strong> Arritmias, insuficiencia cardíaca o paro cardíaco debido a desequilibrios electrolíticos y desnutrición.</li>
+                    <li><strong>Desnutrición y osteoporosis:</strong> Pérdida de masa ósea, debilidad muscular y deficiencias nutricionales que afectan el crecimiento y la función corporal.</li>
+                    <li><strong>Problemas digestivos y hormonales:</strong> Estreñimiento, reflujo, irregularidades menstruales o infertilidad causadas por alteraciones en el metabolismo.</li>
+                    <li><strong>Trastornos mentales:</strong> Depresión severa, ansiedad, aislamiento social, pensamientos suicidas y riesgo de suicidio. También pueden coexistir con otros trastornos como el TOC.</li>
+                </ul>
+                <p>En casos extremos, estos trastornos pueden ser fatales si no se tratan. La detección temprana y el tratamiento pueden prevenir complicaciones a largo plazo.</p>
+            </div>
+            <div id="prevencion" class="section" style="display: none;">
+                <h1>Importancia de Prevención y Apoyo</h1>
+                                <div class="imagenes">
+                <img src="imagen3.png">
+                </div>
+                <p>La prevención y el apoyo temprano son cruciales para tratar los trastornos alimenticios. Promover una imagen corporal positiva, educar sobre hábitos saludables y fomentar el apoyo emocional pueden ayudar. Buscar ayuda de profesionales como psicólogos, nutricionistas y médicos es esencial. Organizaciones como asociaciones de salud mental ofrecen recursos y apoyo.</p>
+                <p>Estrategias de prevención incluyen programas escolares que enseñan sobre nutrición y autoestima, campañas mediáticas que desafían estereotipos de belleza, y apoyo familiar para identificar signos tempranos. El apoyo incluye terapia cognitivo-conductual (TCC), grupos de apoyo y, en algunos casos, hospitalización. Recuerda: pedir ayuda es un signo de fortaleza, no de debilidad.</p>
+                <p>Recursos útiles: Líneas de ayuda como la de la Asociación Nacional de Trastornos Alimenticios (ANAD) o servicios locales de salud mental.</p>
+            </div>
+            <div id="enfermedades" class="section" style="display: none;">
+                <h1>Enfermedades Comunes</h1>
+                                <div class="imagenes">
+                <img src="imagen4.png">
+                </div>
+                <p>Algunos trastornos alimenticios comunes incluyen:</p>
+                <ul>
+                    <li><strong>Anorexia nerviosa:</strong> Caracterizada por una restricción extrema de la ingesta calórica, miedo intenso a ganar peso y una imagen corporal distorsionada. Afecta principalmente a mujeres jóvenes y puede llevar a inanición.</li>
+                    <li><strong>Bulimia nerviosa:</strong> Involucra episodios de atracones seguidos de comportamientos compensatorios como vómitos inducidos, laxantes o ejercicio excesivo. Las personas pueden mantener un peso normal.</li>
+                    <li><strong>Trastorno por atracón:</strong> Episodios recurrentes de comer en exceso sin comportamientos compensatorios, a menudo asociados con sentimientos de culpa y vergüenza.</li>
+                    <li><strong>Trastorno de evitación/restricción de la ingesta de alimentos (ARFID):</strong> Limitación de la ingesta por aversión a ciertos alimentos, texturas o sensaciones, no relacionada con la imagen corporal.</li>
+                </ul>
+                <p>Cada trastorno tiene criterios diagnósticos específicos según el DSM-5. El tratamiento varía, pero generalmente incluye terapia y apoyo nutricional.</p>
+            </div>
+            <div id="adolescentes" class="section" style="display: none;">
+                <h1>Trastornos Alimenticios en Adolescentes</h1>
+                                <div class="imagenes">
+                <img src="imagen5.png">
+                </div>
+                <p>En adolescentes, los trastornos alimenticios pueden surgir debido a cambios hormonales, presiones sociales y desarrollo de la identidad. Es común en esta etapa debido a la influencia de redes sociales y pares. Los signos incluyen cambios en el peso, obsesión con la comida y aislamiento. La intervención temprana con terapia y apoyo familiar es vital.</p>
+                <p>Durante la adolescencia, el cuerpo experimenta cambios rápidos, y la presión por encajar puede exacerbar vulnerabilidades. Redes sociales amplifican ideales irreales, llevando a comparaciones dañinas. Signos de alerta: saltarse comidas, ejercicio compulsivo, cambios de humor o retirada social.</p>
+                <p>El apoyo familiar es clave: fomentar conversaciones abiertas, monitorear hábitos y buscar ayuda profesional. Programas escolares y campañas de concienciación pueden ayudar a prevenir.</p>
+            </div>
+            <div id="glosario" class="section" style="display: none;">
+                <h1>Glosario</h1>
+                <ul>
+                    <li><strong>Anorexia:</strong> Trastorno caracterizado por la restricción de alimentos y miedo a ganar peso.</li>
+                    <li><strong>Bulimia:</strong> Episodios de atracones seguidos de purgas.</li>
+                    <li><strong>Imagen corporal:</strong> La percepción que una persona tiene de su propio cuerpo, a menudo distorsionada en estos trastornos.</li>
+                    <li><strong>Nutricionista:</strong> Profesional que asesora sobre alimentación saludable y planes nutricionales.</li>
+                    <li><strong>Terapia cognitivo-conductual (TCC):</strong> Tipo de terapia que ayuda a cambiar patrones de pensamiento negativos y comportamientos.</li>
+                    <li><strong>Desnutrición:</strong> Estado de deficiencia nutricional que puede resultar de restricción alimentaria prolongada.</li>
+                    <li><strong>Atracón:</strong> Consumo excesivo de comida en un corto período, a menudo fuera de control.</li>
+                    <li><strong>Purga:</strong> Comportamientos para eliminar calorías, como vómitos o uso de laxantes.</li>
+                </ul>
+            </div>
+            <div id="minijuegos" class="section" style="display: none;">
+                <h1>Minijuegos</h1>
+                <div >
+               <center><iframe allow="fullscreen; autoplay; allow-top-navigation-by-user-activation" allowfullscreen width="795" height="690" frameborder="0" src="https://es.educaplay.com/juego/27372485-sopa_de_palabras_trastornos_alimentarios.html"></iframe></center>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let userName = prompt("Por favor, ingresa tu nombre:");
+        if (userName) {
+            document.getElementById('welcome-message').innerText = `Hola, ${userName}`;
+            setTimeout(() => {
+                document.getElementById('welcome').style.display = 'none';
+                document.getElementById('main-content').style.display = 'flex';
+            }, 3000);
+        } else {
+            document.getElementById('welcome').style.display = 'none';
+            document.getElementById('main-content').style.display = 'flex';
+        }
+
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.style.display = 'none');
+            document.getElementById(sectionId).style.display = 'block';
+        }
+
+
+        const questions = [
+            {
+                question: "¿Cuál es un trastorno alimenticio común?",
+                options: ["Anorexia nerviosa", "Gripe común", "Diabetes"],
+                answer: 0
+            },
+            {
+                question: "¿Qué factor puede contribuir a los trastornos alimenticios?",
+                options: ["Presiones sociales", "Comer frutas", "Dormir bien"],
+                answer: 0
+            },
+            {
+                question: "¿Cuál es un signo de alerta en adolescentes?",
+                options: ["Cambios en el peso", "Leer libros", "Jugar videojuegos"],
+                answer: 0
+            }
+        ];
+        let currentQuestion = 0;
+
+        function loadQuestion() {
+            if (currentQuestion < questions.length) {
+                const q = questions[currentQuestion];
+                document.getElementById('question').innerText = q.question;
+                const buttons = document.querySelectorAll('#quiz button');
+                buttons.forEach((btn, i) => btn.innerText = q.options[i]);
+                document.getElementById('result').innerText = '';
+            } else {
+                document.getElementById('question').innerText = '¡Quiz completado! ¡Bien hecho!';
+                document.querySelectorAll('#quiz button').forEach(btn => btn.style.display = 'none');
+            }
+        }
+
+        function checkAnswer(selected) {
+            const q = questions[currentQuestion];
+            if (selected === q.answer) {
+                document.getElementById('result').innerText = '¡Correcto!';
+            } else {
+                document.getElementById('result').innerText = 'Incorrecto. La respuesta correcta es: ' + q.options[q.answer];
+            }
+            currentQuestion++;
+            setTimeout(loadQuestion, 2000);
+        };
+    </script>
+</body>
+</html>
